@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Convite para uma lista no Fava</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #F6F8F6; color: #18211B; margin: 0; padding: 32px 24px; text-align: center; }
+  .logo { width: 88px; height: 88px; border-radius: 26px; background: #1E8E4E; margin: 24px auto; }
+  a.botao { display: block; background: #1E8E4E; color: #fff; text-decoration: none; font-weight: 600; padding: 16px; border-radius: 999px; margin: 16px auto; max-width: 360px; }
+  p { color: #5B675F; }
+</style>
+</head>
+<body>
+<div class="logo"></div>
+<h1>Você foi convidado para uma lista de compras</h1>
+<p>Se o app já está instalado, ele abre sozinho. Se não, instale pela Play Store e toque no link do convite de novo.</p>
+<a class="botao" id="abrir" href="#">Abrir no app</a>
+<a class="botao" id="loja" href="#" style="background:#E3F4E9;color:#14693A">Instalar pela Play Store</a>
+<script>
+  // Configuração: igual ao app.json (scheme e android.package).
+  var ESQUEMA = 'fava';
+  var PACOTE = 'br.com.fava.app';
+  var loja = 'https://play.google.com/store/apps/details?id=' + PACOTE;
+  var q = location.search;
+  // intent:// abre o app no Android; se não estiver instalado, o navegador vai para a Play Store.
+  var intent = 'intent://convite' + q + '#Intent;scheme=' + ESQUEMA + ';package=' + PACOTE +
+    ';S.browser_fallback_url=' + encodeURIComponent(loja) + ';end';
+  document.getElementById('abrir').href = /android/i.test(navigator.userAgent) ? intent : ESQUEMA + '://convite' + q;
+  document.getElementById('loja').href = loja;
+  if (/android/i.test(navigator.userAgent)) location.href = intent;
+</script>
+</body>
+</html>
